@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点接班</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-media.html">公开介质核交</a><a href="./release-audit.html">发布包验收</a><a href="./release-notice.html">读者简报</a><a href="./site-notice.html">站点现行指引</a><a href="./site-receipt.html">站点签收回执</a><a href="./release-dispatch.html">批次交接</a></nav>
+  <main>
+    <h1>站点接班</h1>
+    <section>
+      <h2>核对并领取交件</h2>
+      <label>接手站点 <input id="receiver" maxlength="80"></label>
+      <label>读者交件 <input type="file" id="delivery" accept="application/json,.json"></label>
+      <article id="review-delivery" aria-label="待核对交件"></article>
+      <button id="accept-delivery" disabled>确认领取</button>
+      <output id="receive-result" role="status"></output>
+    </section>
+    <section>
+      <h2>当班收到的指引</h2>
+      <button id="find-delivery">查接手站点</button>
+      <output id="current-delivery-status" role="status"></output>
+      <article id="received-notice" aria-label="已领取指引"></article>
+    </section>
+    <section>
+      <h2>本站启用</h2>
+      <button id="start-notice" disabled>启用已核对指引</button>
+      <button id="stop-notice" disabled>撤下现行指引</button>
+      <a id="site-notice-link" href="./site-notice.html">打开站点现行指引</a>
+      <a id="site-shuttle-desk-link" hidden>打开本站接驳办理台</a>
+      <a id="site-arrivals-link" hidden>打开本站到访柜台</a>
+      <output id="site-notice-status" role="status"></output>
+    </section>
+    <section>
+      <h2>凭结案清单退班</h2>
+      <label>核销交接单 <input id="retire-delegation" type="file" accept=".json,application/json"></label>
+      <button id="apply-retire-delegation" type="button">登记本站核销交接</button>
+      <output id="retire-delegation-result" role="status"></output>
+      <label>结案清单 <input id="retire-summary" type="file" accept=".json,application/json"></label>
+      <output id="retire-summary-details"></output>
+      <button id="retire-closed-dispatch" type="button" disabled>核销本站值守</button>
+      <output id="retire-result" role="status"></output>
+      <button id="download-retire-receipt" type="button" disabled>下载本站核销回执</button>
+    </section>
+  </main>
+  <script type="module" src="./release-handover.js"></script>
+</body>
+</html>

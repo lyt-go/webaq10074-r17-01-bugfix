@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点会合公示屏</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <main>
+    <h1>站点会合公示屏</h1>
+    <section aria-label="正在公示的接驳指引">
+      <h2 id="display-point" hidden></h2>
+      <article id="display-notice" aria-label="当班正式指引"></article>
+      <ol id="display-directions" aria-label="到达会合点的步行指引"></ol>
+      <p id="display-site"></p>
+      <output id="display-status" role="status">等候本站经办人开启公示。</output>
+    </section>
+    <section aria-label="公示屏办理">
+      <label>当班公示屏材料 <input id="display-file" type="file" accept=".json,application/json"></label>
+      <button id="display-start" type="button" disabled>开启公示</button>
+      <button id="display-stop" type="button" disabled>撤下此屏公示</button>
+      <button id="display-download-end" type="button" disabled>下载撤下确认</button>
+      <output id="display-operator-status" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./site-shuttle-display.js"></script>
+</body>
+</html>

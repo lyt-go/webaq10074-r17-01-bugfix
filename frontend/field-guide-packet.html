@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点导引包</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a id="field-current" href="./site-notice.html">站点现行指引</a></nav>
+  <main>
+    <h1>站点导引包</h1>
+    <section>
+      <h2>签出值守资料</h2>
+      <button id="field-download" type="button">下载本站导引包</button>
+      <label>柜内纸面导引
+        <select id="field-cabinet-topic"></select>
+      </label>
+      <button id="field-cabinet-download" type="button" disabled>核对介质柜并预备纸面领用</button>
+      <output id="field-source-status" role="status"></output>
+    </section>
+    <section>
+      <h2>接手导引包</h2>
+      <label>本站导引包 <input id="field-import" type="file" accept=".json,application/json"></label>
+      <label>公开资料 <select id="field-choice"></select></label>
+      <pre id="field-content" hidden></pre>
+      <button id="field-print" type="button" disabled>下载可印导引</button>
+      <button id="field-slip" type="button" disabled>下载预约凭据</button>
+      <button id="field-return-print" type="button" disabled>确认交付纸件并下载领用回条</button>
+      <output id="field-target-status" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./field-guide-page.js"></script>
+</body>
+</html>

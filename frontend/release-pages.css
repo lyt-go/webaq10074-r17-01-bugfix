@@ -1,0 +1,17 @@
+html {
+  color-scheme: light;
+  color: #1b2737;
+  background: #f2f5f8;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+body { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+a { color: #23487a; }
+main { margin-block: 2rem; }
+section { margin-block: 1rem; padding: 1.25rem; background: #fff; border: 1px solid #c5d0db; }
+h1, h2 { margin-top: 0; }
+label, output { display: block; margin-block: 0.75rem; }
+button, input, textarea, select { font: inherit; }
+textarea { display: block; width: 100%; max-width: 46rem; min-height: 7rem; }
+button { margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.2rem 0.6rem; }
+output, li { overflow-wrap: anywhere; }

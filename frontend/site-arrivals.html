@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本站到访柜台</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-handover.html">站点接班</a></nav>
+  <main>
+    <h1>本站到访柜台</h1>
+    <p id="arrival-station"></p>
+    <section>
+      <h2>发出读者邀请</h2>
+      <label>公开到访说明 <textarea id="arrival-directions" maxlength="1200" rows="4"></textarea></label>
+      <button id="arrival-invite" type="button">登记一位读者到访</button>
+      <output id="arrival-invite-result" role="status"></output>
+      <label id="arrival-address-wrap" hidden>发给读者的邀请地址 <input id="arrival-address" readonly></label>
+    </section>
+    <section>
+      <h2>打印本站存根</h2>
+      <form id="arrival-print">
+        <label>本站邀请编号 <input id="arrival-print-id" maxlength="36" required></label>
+        <button type="submit">生成柜台打印件</button>
+      </form>
+      <output id="arrival-print-result" role="status"></output>
+    </section>
+    <section>
+      <h2>核销读者凭据</h2>
+      <form id="arrival-redemption">
+        <label>读者到访凭据 <input id="arrival-voucher" type="file" accept=".json,application/json" required></label>
+        <button id="arrival-redeem" type="submit">核销本站到访</button>
+      </form>
+      <output id="arrival-redemption-result" role="status"></output>
+      <button id="arrival-receipt" type="button" disabled>下载本站到访回执</button>
+    </section>
+  </main>
+  <script type="module" src="./site-arrivals.js"></script>
+</body>
+</html>

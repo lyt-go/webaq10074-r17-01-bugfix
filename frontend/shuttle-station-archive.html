@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点接驳档案席</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a id="archive-counter">返回本站接驳办理台</a></nav>
+  <main>
+    <h1>站点接驳档案席</h1>
+    <p id="archive-site"></p>
+    <section>
+      <h2>接收入档</h2>
+      <form id="archive-intake">
+        <label>本站结案批件 <input id="archive-import" type="file" accept=".json,application/json" required></label>
+        <button>核对并归档</button>
+      </form>
+      <output id="archive-intake-status" role="status"></output>
+    </section>
+    <section>
+      <h2>按原预约查询与出件</h2>
+      <form id="archive-lookup">
+        <label>批件编号 <input id="archive-batch-id" maxlength="36" required></label>
+        <label>原预约号 <input id="archive-reservation-id" maxlength="36" required></label>
+        <button>查找结案记录</button>
+      </form>
+      <output id="archive-lookup-status" role="status"></output>
+      <button id="archive-download" type="button" disabled>下载该笔站档回执</button>
+    </section>
+  </main>
+  <script type="module" src="./shuttle-station-archive-page.js"></script>
+</body>
+</html>

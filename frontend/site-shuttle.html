@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点接驳预约</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a id="shuttle-notice-link" href="./site-notice.html">返回站点现行指引</a></nav>
+  <main>
+    <h1>站点接驳预约</h1>
+    <section>
+      <p id="shuttle-shift"></p>
+      <article id="shuttle-notice" aria-label="本次预约指引"></article>
+      <div id="shuttle-meeting" hidden>
+        <p id="shuttle-meeting-point"></p>
+        <button id="open-shuttle-guide" type="button">查看步行指引</button>
+        <output id="shuttle-guide-result" role="status"></output>
+        <ol id="shuttle-guide-steps"></ol>
+      </div>
+      <button id="reserve-shuttle" type="button" disabled>确认预约本站接驳</button>
+      <output id="shuttle-booking-result" role="status"></output>
+      <p id="shuttle-booking-code" hidden>预约号 <code></code></p>
+    </section>
+  </main>
+  <script type="module" src="./site-shuttle.js"></script>
+</body>
+</html>

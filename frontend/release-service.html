@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读者服务现场</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-readiness.html">就绪检查</a></nav>
+  <main>
+    <h1>读者服务现场</h1>
+    <section>
+      <h2>当前服务</h2>
+      <output id="service-state" role="status"></output>
+      <a id="service-reader-link" hidden>打开当班正式简报</a>
+      <button id="service-recheck" type="button" disabled>按当班监控方案复测</button>
+      <output id="service-recheck-result" role="status"></output>
+      <div id="service-recheck-preview"></div>
+      <button id="service-stop" type="button" disabled>暂停现场服务</button>
+    </section>
+    <section id="service-transfer" hidden>
+      <h2>移交当班简报</h2>
+      <form id="service-transfer-form">
+        <label>接手站点 <input id="service-transfer-site" required maxlength="80"></label>
+        <button type="submit">准备站点移交</button>
+      </form>
+      <button id="service-transfer-release" type="button" disabled>放行并下载正式移交件</button>
+      <output id="service-transfer-status" role="status"></output>
+    </section>
+    <section id="rollback" hidden>
+      <h2>现场回退</h2>
+      <p id="rollback-target"></p>
+      <form id="rollback-form">
+        <label>回退原因 <input id="rollback-reason" required maxlength="200"></label>
+        <button type="submit">登记回退预案</button>
+      </form>
+      <button id="rollback-run" type="button" disabled>重新检查并回退</button>
+      <output id="rollback-result" role="status"></output>
+      <div id="rollback-preview"></div>
+    </section>
+  </main>
+  <script type="module" src="./release-service.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布包验收</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">发布验证审核台</a><a href="./reader-resource-planning.html">读者资源计划</a><a href="./desk.html">现场简报编辑台</a></nav>
+  <main>
+    <h1>发布包验收</h1>
+    <section>
+      <h2>公开目录核对</h2>
+      <label>公开目录 <input id="public-directory" type="file" webkitdirectory multiple></label>
+      <label>接班介质柜站点 <input id="audit-cabinet-site" maxlength="80"></label>
+      <button id="audit-cabinet-load" type="button">读取柜内公开件供定位</button>
+      <output id="public-result" role="status"></output>
+      <ul id="public-files" aria-label="已核对的公开文件"></ul>
+      <details>
+        <summary>对照另一公开发布</summary>
+        <label>参考公开目录 <input id="comparison-directory" type="file" webkitdirectory multiple></label>
+        <output id="comparison-result" role="status"></output>
+        <ul id="comparison-changes" aria-label="读者入口文件变化"></ul>
+        <form id="comparison-recheck" hidden>
+          <label>本站候选读者页地址 <input id="comparison-reader-url" type="text" placeholder="/release-notice.html" required></label>
+          <button id="comparison-run" type="submit">打开读者页补验</button>
+        </form>
+        <output id="comparison-recheck-result" role="status"></output>
+        <div id="comparison-preview"></div>
+      </details>
+      <button id="approve" disabled>签发公开验收回执</button>
+      <button id="download-receipt" disabled>下载公开回执</button>
+      <output id="receipt-result" role="status"></output>
+    </section>
+    <section>
+      <h2>值班定位</h2>
+      <label>调试目录 <input id="support-directory" type="file" webkitdirectory multiple></label>
+      <output id="support-result" role="status"></output>
+      <form id="locate-frame">
+        <label>公开脚本 <select id="script-path" required></select></label>
+        <label>生成行 <input id="generated-line" type="number" min="1" value="1" required></label>
+        <label>生成列 <input id="generated-column" type="number" min="0" value="0" required></label>
+        <button>定位源码位置</button>
+      </form>
+      <output id="frame-result" role="status"></output>
+      <button id="download-maintenance-review" type="button" disabled>下载内部维护复查单</button>
+      <a href="./maintenance-review.html">打开维护复查办理台</a>
+    </section>
+  </main>
+  <script type="module" src="./release-audit.js"></script>
+</body>
+</html>

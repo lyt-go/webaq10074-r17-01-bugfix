@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点现行指引</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-handover.html">站点接班</a><a href="./release-notice.html">读者简报</a><a href="./site-receipt.html">站点签收回执</a></nav>
+  <main>
+    <h1>站点现行指引</h1>
+    <section>
+      <form>
+        <label>站点 <input name="site" required maxlength="80"></label>
+        <button>查询本站</button>
+      </form>
+      <output id="site-reader-state" role="status"></output>
+      <article id="site-reader-notice" aria-label="本站正式指引"></article>
+      <a id="site-shuttle-link" hidden>预约本站接驳</a>
+      <a id="site-guide-link" hidden>查阅和收藏本站导引</a>
+      <a id="site-field-guide-link" hidden>签出本站导引包</a>
+    </section>
+    <section id="site-resource-plan" hidden>
+      <h2>现场说明</h2>
+      <label>选择说明 <select id="site-resource-choice"></select></label>
+      <button id="site-resource-open" type="button">打开选中说明</button>
+      <output id="site-resource-status" role="status"></output>
+      <pre id="site-resource-text" hidden></pre>
+      <button id="site-resource-download" type="button" disabled>下载已打开的说明</button>
+    </section>
+  </main>
+  <script type="module" src="./site-notice.js"></script>
+</body>
+</html>

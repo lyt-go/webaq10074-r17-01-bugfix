@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读者服务就绪检查</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-audit.html">发布包验收</a><a href="./release-service.html">服务现场</a></nav>
+  <main>
+    <h1>读者服务就绪检查</h1>
+    <section>
+      <h2>生产读者简报</h2>
+      <label>正式发布 <select id="readiness-release"></select></label>
+      <label>可用性监控方案 <select id="readiness-watch-plan"></select></label>
+      <button id="readiness-run" type="button" disabled>检查读者就绪</button>
+      <p>在本机重新打开实际读者页，检查入口资源和正式正文。</p>
+      <output id="readiness-result" role="status"></output>
+      <dl id="readiness-metrics"></dl>
+      <output id="readiness-watch-status" role="status"></output>
+      <div id="readiness-preview"></div>
+    </section>
+    <section>
+      <h2>现场值守</h2>
+      <button id="readiness-continue" type="button" disabled>安排继续服务</button>
+      <label>本次已验收的冒烟检查 <select id="readiness-smoke"></select></label>
+      <button id="readiness-continue-smoke" type="button" disabled>按冒烟验收接手服务</button>
+      <output id="readiness-action" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./release-readiness.js"></script>
+</body>
+</html>

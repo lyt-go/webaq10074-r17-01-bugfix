@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点接驳发车台</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a id="departure-back" href="./site-shuttle-desk.html">返回本站接驳办理台</a></nav>
+  <main>
+    <h1>站点接驳发车台</h1>
+    <section>
+      <h2>登记本次发车</h2>
+      <p id="departure-shift"></p>
+      <article id="departure-notice" aria-label="本站当班指引"></article>
+      <form id="shuttle-meeting-form">
+        <label>会合点 <select id="departure-meeting-point" required></select></label>
+        <button id="publish-shuttle-meeting" disabled>发布当班会合点</button>
+      </form>
+      <p id="departure-meeting-current"></p>
+      <output id="departure-meeting-result" role="status"></output>
+      <button id="download-meeting-display" type="button" disabled>下载当班公示屏材料</button>
+      <a href="./site-shuttle-display.html">打开会合公示屏</a>
+      <form id="receive-meeting-display-end">
+        <label>公示屏撤下确认 <input id="meeting-display-end-file" type="file" accept=".json,application/json" required></label>
+        <button>登记撤屏确认</button>
+      </form>
+      <output id="meeting-display-end-result" role="status"></output>
+      <form id="departure-form">
+        <label>已兑现的预约号，每行一个 <textarea id="departure-reservations" required></textarea></label>
+        <button id="confirm-departure" disabled>确认本次发车</button>
+      </form>
+      <output id="departure-result" role="status"></output>
+    </section>
+    <section>
+      <h2>预备行程</h2>
+      <form id="ride-prepare">
+        <label>车辆代号 <input id="ride-vehicle" required maxlength="10" placeholder="例：CAR-01"></label>
+        <label>计划出发时间 <input id="ride-time" type="time" required></label>
+        <label>逐人验登座位数（留空沿用普通交班） <input id="ride-seats" type="number" min="1" max="80"></label>
+        <button id="ride-prepare-button" disabled>登记预备行程</button>
+      </form>
+      <label>本站行程 <select id="ride-plans"></select></label>
+      <form id="ride-confirm">
+        <label>已报到并兑现的预约号 <input id="ride-reservation" required maxlength="36"></label>
+        <button id="ride-confirm-button" disabled>签发搭乘确认</button>
+      </form>
+      <button id="ride-depart" type="button" disabled>确认指定车辆发车</button>
+      <output id="ride-result" role="status"></output>
+      <p id="ride-code" hidden>搭乘确认号 <code></code></p>
+    </section>
+    <section>
+      <h2>司机交班</h2>
+      <button id="ride-driver-issue" type="button" disabled>下载所选行程的司机交班单</button>
+      <form id="ride-driver-import">
+        <label>司机确认文件 <input id="ride-driver-receipt" type="file" accept=".json,application/json" required></label>
+        <button>收回司机确认</button>
+      </form>
+      <output id="ride-driver-status" role="status"></output>
+      <form id="ride-boarding-import">
+        <label>司机登车回执 <input id="ride-boarding-receipt" type="file" accept=".json,application/json" required></label>
+        <button>收回登车回执</button>
+      </form>
+      <output id="ride-boarding-status" role="status"></output>
+      <a href="./shuttle-driver.html">打开司机交班页</a>
+    </section>
+    <section>
+      <h2>本站已发车次</h2>
+      <ul id="departure-records"></ul>
+    </section>
+  </main>
+  <script type="module" src="./site-shuttle-departure.js"></script>
+</body>
+</html>

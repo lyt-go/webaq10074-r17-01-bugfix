@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读者资源计划</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/preload">预载清单</a><a href="./release-audit.html">公开验收</a><a href="./release-notice.html">读者简报</a><a href="./release-handover.html">站点接班</a></nav>
+  <main>
+    <h1>读者资源计划</h1>
+    <section>
+      <h2>核对办理材料</h2>
+      <label>本次公开目录 <input id="resource-public" type="file" webkitdirectory multiple></label>
+      <output id="resource-directory-status" role="status"></output>
+    </section>
+    <section>
+      <h2>编制计划</h2>
+      <form id="resource-plan-create">
+        <label>正式简报 <select id="resource-release" required></select></label>
+        <label>接手站 <input id="resource-target" maxlength="80" required></label>
+        <label>主要说明 <select id="resource-primary" required></select></label>
+        <label>备用说明 <select id="resource-fallback" required></select></label>
+        <label>打开读者页时预载 <select id="resource-preload"><option value="">按需打开</option></select></label>
+        <label>预载预算（字节） <input id="resource-budget" type="number" min="0" max="10485760" step="1" value="0" required></label>
+        <button id="resource-plan-download" disabled>下载资源计划</button>
+      </form>
+      <output id="resource-create-status" role="status"></output>
+    </section>
+    <section>
+      <h2>接收并确认候选计划</h2>
+      <form id="resource-plan-confirm">
+        <label>本站 <input id="resource-site" maxlength="80" required></label>
+        <label>资源计划 <input id="resource-plan-file" type="file" accept=".json,application/json" required></label>
+        <button>核对并启用本站资源计划</button>
+      </form>
+      <output id="resource-plan-status" role="status"></output>
+      <button id="resource-confirmation-download" type="button" disabled>下载资源计划确认</button>
+      <button id="resource-delivery-download" type="button" disabled>下载本站正式交件</button>
+    </section>
+  </main>
+  <script type="module" src="./reader-resource-planning.js"></script>
+</body>
+</html>

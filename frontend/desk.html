@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>现场简报编辑台</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-audit.html">发布包验收</a><a href="./release-notice.html">读者页</a></nav>
+  <main>
+    <h1>现场简报编辑台</h1>
+    <section>
+      <label>简报正文<textarea id="draft"></textarea></label>
+      <button id="save">保存简报</button>
+      <h2>简报预览</h2>
+      <article id="published" aria-label="已发布简报"></article>
+    </section>
+    <section>
+      <h2>随版本发布</h2>
+      <p><a href="./reader-guides.html?view=editor">登记正式导引</a></p>
+      <label>已签发验收的版本 <select id="receipt-version"></select></label>
+      <button id="publish-notice">发布读者简报</button>
+      <button id="withdraw-notice">撤回读者简报</button>
+      <output id="notice-result" role="status"></output>
+    </section>
+    <section aria-labelledby="corrections-title">
+      <h2 id="corrections-title">读者勘误</h2>
+      <label>随本次正式发布处理<select id="pending-correction"></select></label>
+      <p id="correction-detail"></p>
+      <section id="correction-recheck" aria-label="复核旧勘误" hidden>
+        <h3>复核旧勘误</h3>
+        <p id="correction-recheck-current"></p>
+        <article id="correction-recheck-source" aria-label="提报时的正式简报"></article>
+        <article id="correction-recheck-latest" aria-label="当前正式简报"></article>
+        <button id="correction-recheck-accept" type="button">确认按现刊继续办理原勘误</button>
+        <output id="correction-recheck-result" role="status"></output>
+      </section>
+      <ul id="correction-history" aria-label="勘误办理记录"></ul>
+    </section>
+    <section aria-labelledby="attachments-title">
+      <h2 id="attachments-title">读者现场说明</h2>
+      <form id="reader-attachment-form">
+        <label>主要说明 <select id="reader-attachment-primary"></select></label>
+        <label>主要说明暂不可用时 <select id="reader-attachment-fallback"></select></label>
+        <button type="submit">登记本次正式简报的现场说明</button>
+      </form>
+      <output id="reader-attachment-status" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./desk.js"></script>
+</body>
+</html>

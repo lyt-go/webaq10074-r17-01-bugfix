@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公开读者路径预检</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./public_path">公开路径台账</a><a href="./release-notice.html">读者简报</a></nav>
+  <main>
+    <h1>公开读者路径预检</h1>
+    <section>
+      <form id="route-check">
+        <label>已确认的读者别名 <select id="route-alias" required></select></label>
+        <label>正式发布 <select id="route-release" required></select></label>
+        <button id="route-run" type="submit" disabled>打开公开地址预检</button>
+      </form>
+      <output id="route-result" role="status"></output>
+      <button id="route-export" type="button" disabled>下载公开路由单</button>
+      <button id="route-deployment" type="button" disabled>下载本站部署入口配置</button>
+      <form id="route-deployment-group-form">
+        <label>并行部署的读者别名 <select id="route-deployment-paths" multiple></select></label>
+        <button id="route-deployment-group" type="submit" disabled>下载并行部署入口配置</button>
+      </form>
+    </section>
+    <section aria-labelledby="route-request-heading">
+      <h2 id="route-request-heading">受理站点预检申请</h2>
+      <form id="route-request-form">
+        <label>申请站点 <input id="route-request-site" maxlength="80" required></label>
+        <label>入口脚本正文最多传输字节数（可选） <input id="route-request-budget" type="number" min="1"></label>
+        <button type="submit" id="route-request-accept" disabled>受理并下载申请</button>
+      </form>
+      <output id="route-request-issued" role="status"></output>
+      <label>本机已受理申请 <select id="route-request-select"><option value="">暂无已受理申请</option></select></label>
+      <button type="button" id="route-request-download" disabled>重下已受理申请</button>
+      <button type="button" id="route-request-run" disabled>按已受理申请预检</button>
+    </section>
+    <section>
+      <h2>验收公开路由单</h2>
+      <label>公开路由单 <input id="route-import" type="file" accept=".json,application/json"></label>
+      <output id="route-import-result" role="status"></output>
+      <a id="route-reader-link" target="_blank" rel="noopener" hidden>打开路由单读者页</a>
+      <div id="route-handover" hidden>
+        <p>请在本站核对同一构建的公开包，再领取并启用原次交件。</p>
+        <button id="route-delivery-download" type="button">下载原次站点交件</button>
+        <a href="./release-audit.html">本机发布包验收</a>
+        <a href="./release-handover.html">打开站点接班</a>
+      </div>
+      <div id="route-request-receive" hidden>
+        <label>原站点申请 <input id="route-request-file" type="file" accept=".json,application/json"></label>
+        <label>接手站点 <input id="route-request-receiver" maxlength="80"></label>
+        <p>本站核对同一构建的公开包后，可凭原站点申请领取。</p>
+        <button type="button" id="route-request-intake" disabled>按申请领取本站交件</button>
+        <output id="route-request-intake-result" role="status"></output>
+        <a href="./release-audit.html">本机发布包验收</a>
+        <a href="./release-handover.html">打开站点接班</a>
+      </div>
+    </section>
+    <div id="route-preview"></div>
+  </main>
+  <script type="module" src="./route-readiness.js"></script>
+</body>
+</html>

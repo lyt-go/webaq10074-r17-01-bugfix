@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公开介质核交</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-audit.html">发布包验收</a><a href="./release-handover.html">站点接班</a></nav>
+  <main>
+    <h1>公开介质核交</h1>
+    <section>
+      <h2>本机核对公开介质</h2>
+      <label>公开目录 <input id="media-directory" type="file" webkitdirectory multiple></label>
+      <output id="media-status" role="status"></output>
+    </section>
+    <section>
+      <h2>发出核交单</h2>
+      <p>将实际公开目录和含文件清单的核交单一起交给接手站点。</p>
+      <form id="media-send">
+        <label>接手站点 <input id="media-target" required maxlength="80"></label>
+        <button id="media-export" disabled>下载核交单</button>
+        <button id="media-cabinet-write" type="button" disabled>写入本站介质柜</button>
+        <button id="media-cabinet-stop" type="button" disabled>停止写入</button>
+      </form>
+      <output id="media-send-result" role="status"></output>
+      <output id="media-cabinet-write-result" role="status"></output>
+    </section>
+    <section>
+      <h2>接手站点核交并领取</h2>
+      <label>核交单 <input id="media-order" type="file" accept=".json,application/json"></label>
+      <label>本站名称 <input id="media-site" maxlength="80"></label>
+      <button id="media-cabinet-read" type="button" disabled>读取柜内公开介质</button>
+      <output id="media-cabinet-read-result" role="status"></output>
+      <article id="media-notice" aria-label="本次核交的正式指引"></article>
+      <details id="media-inventory" hidden>
+        <summary id="media-inventory-summary">核交单文件清单</summary>
+        <ul id="media-inventory-files"></ul>
+      </details>
+      <output id="media-match" role="status"></output>
+      <button id="media-accept" type="button" disabled>确认核交并领取</button>
+      <output id="media-receive-result" role="status"></output>
+      <a href="./release-handover.html">到站点接班台办理启用</a>
+    </section>
+  </main>
+  <script type="module" src="./release-media.js"></script>
+</body>
+</html>

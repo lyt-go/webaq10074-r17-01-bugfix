@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>批次交接准备</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-dispatch.html">批次交接</a><a href="./release-handover.html">站点接班</a></nav>
+  <main>
+    <h1>批次交接准备</h1>
+    <section>
+      <h2>协调席</h2>
+      <form id="prepare-dispatch">
+        <label>本次正式简报 <select id="prepare-release" required></select></label>
+        <label>接手站点（每行一站） <textarea id="prepare-sites" required></textarea></label>
+        <button>发出准备单</button>
+      </form>
+      <label>已发准备单 <select id="prepared-dispatch"></select></label>
+      <label>准备单收件确认 <input id="prepared-acknowledgement" type="file" accept=".json,application/json"></label>
+      <ul id="prepared-progress" aria-label="各站收件情况"></ul>
+      <button id="prepared-download" type="button" disabled>下载选中的准备单</button>
+      <button id="prepared-release" type="button" disabled>正式放行并下载交接单</button>
+      <output id="prepared-office-result" role="status"></output>
+    </section>
+    <section>
+      <h2>接手站</h2>
+      <label>准备单 <input id="station-preparation" type="file" accept=".json,application/json"></label>
+      <label>本站 <select id="prepared-station"></select></label>
+      <article id="prepared-notice" aria-label="待接班简报"></article>
+      <button id="acknowledge-preparation" type="button" disabled>确认收到准备单</button>
+      <output id="prepared-station-result" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./dispatch-preparation.js"></script>
+</body>
+</html>

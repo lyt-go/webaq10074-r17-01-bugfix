@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>司机交班</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <main>
+    <h1>司机交班</h1>
+    <form id="driver-accept">
+      <label>本站交来的司机交班单 <input id="driver-order" type="file" accept=".json,application/json" required></label>
+      <label>实际车辆代号 <input id="driver-vehicle" required maxlength="10"></label>
+      <button>确认并下载</button>
+    </form>
+    <form id="driver-board" hidden>
+      <label>实际登车的搭乘号 <select id="driver-boarding-code" required></select></label>
+      <button>登记登车并下载回执</button>
+    </form>
+    <ul aria-label="本次确认的搭乘号" id="driver-riders"></ul>
+    <output id="driver-result" role="status"></output>
+  </main>
+  <script type="module" src="./shuttle-driver.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点签收回执</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-handover.html">站点接班</a><a href="./release-audit.html">发布包验收</a></nav>
+  <main>
+    <h1>站点签收回执</h1>
+    <section aria-labelledby="site-receipt-export-title">
+      <h2 id="site-receipt-export-title">查询与下载</h2>
+      <form id="site-receipt-lookup">
+        <label>接手站点 <input id="receipt-site" required></label>
+        <button id="find-site-receipt">查找已签收交件</button>
+      </form>
+      <output id="site-receipt-lookup-status" role="status"></output>
+      <div id="site-receipt-export-details" hidden></div>
+      <button id="download-site-receipt" type="button" disabled>下载站点签收回执</button>
+    </section>
+    <section id="verify-site-receipt" aria-labelledby="site-receipt-import-title">
+      <h2 id="site-receipt-import-title">回读站点签收回执</h2>
+      <label>站点签收回执文件 <input id="site-receipt-file" type="file" accept="application/json,.json"></label>
+      <output id="site-receipt-import-status" role="status"></output>
+      <div id="site-receipt-import-details" hidden></div>
+    </section>
+  </main>
+  <script type="module" src="./site-receipt.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>私有诊断复验</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./maintenance-review.html">维护复查办理台</a><a href="./diagnostic-archive.html">诊断轮次归档</a></nav>
+  <main>
+    <h1>私有诊断复验</h1>
+    <section aria-labelledby="diagnostic-build-title">
+      <h2 id="diagnostic-build-title">核对诊断制品</h2>
+      <label>原公开目录 <input id="diagnostic-public" type="file" webkitdirectory multiple></label>
+      <output id="diagnostic-public-status" role="status"></output>
+      <label>原私有调试目录 <input id="diagnostic-support" type="file" webkitdirectory multiple></label>
+      <output id="diagnostic-support-status" role="status"></output>
+    </section>
+    <section aria-labelledby="diagnostic-send-title">
+      <h2 id="diagnostic-send-title">发出复验单</h2>
+      <p>采集文件应记录发布版本、构建编号及浏览器栈帧。仅保留脚本相对路径和生成行列。行从 1 开始，列从 0 开始。</p>
+      <details>
+        <summary>查看采集文件格式</summary>
+        <p>将版本和构建编号替换为原公开清单上的值。每个栈帧只填写脚本路径、生成行和生成列。</p>
+        <pre>{
+  "type": "release-browser-frames",
+  "formatVersion": 1,
+  "version": "3.2.0",
+  "buildId": "从公开清单复制构建编号",
+  "frames": [{"script": "assets/入口脚本.js", "line": 1, "column": 0}]
+}</pre>
+      </details>
+      <form id="diagnostic-send">
+        <label>浏览器栈帧文件 <input id="diagnostic-capture" type="file" accept=".json,application/json" required></label>
+        <button id="diagnostic-issue" disabled>下载私有复验单</button>
+      </form>
+      <output id="diagnostic-send-status" role="status"></output>
+    </section>
+    <section aria-labelledby="diagnostic-replay-title">
+      <h2 id="diagnostic-replay-title">接手席复验</h2>
+      <form id="diagnostic-replay">
+        <label>私有复验单 <input id="diagnostic-case" type="file" accept=".json,application/json" required></label>
+        <button id="diagnostic-locate" disabled>复验并下载定位结果</button>
+      </form>
+      <output id="diagnostic-replay-status" role="status"></output>
+      <ol id="diagnostic-positions" aria-label="复验源码位置"></ol>
+    </section>
+    <section aria-labelledby="diagnostic-close-title">
+      <h2 id="diagnostic-close-title">原席确认复验完成</h2>
+      <form id="diagnostic-close">
+        <label>接手席定位结果 <input id="diagnostic-result" type="file" accept=".json,application/json" required></label>
+        <button id="diagnostic-confirm" disabled>核对结果并结案</button>
+      </form>
+      <output id="diagnostic-close-status" role="status"></output>
+      <form id="diagnostic-lookup">
+        <label>复验单号 <input id="diagnostic-id" required maxlength="36"></label>
+        <button>查询复验记录</button>
+      </form>
+      <output id="diagnostic-record" role="status"></output>
+      <button id="diagnostic-export-closed" type="button" disabled>下载结案材料</button>
+    </section>
+  </main>
+  <script type="module" src="./diagnostic-evidence-page.js"></script>
+</body>
+</html>

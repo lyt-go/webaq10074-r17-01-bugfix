@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正式导引与收藏</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-notice.html">读者简报</a><a href="./site-notice.html">站点现行指引</a></nav>
+  <main>
+    <h1>正式导引与收藏</h1>
+    <section id="reader-guide-registration" hidden>
+      <h2>登记正式导引</h2>
+      <form id="reader-guide-register">
+        <label>正式简报 <select id="reader-guide-version" required></select></label>
+        <label>站点 <input id="reader-guide-site" required maxlength="80"></label>
+        <label>主题 <select id="reader-guide-topic"></select></label>
+        <button>登记导引</button>
+      </form>
+      <button id="reader-guide-export" type="button" disabled>下载本站导引目录</button>
+      <output id="reader-guide-register-status" role="status"></output>
+    </section>
+    <section>
+      <h2>读者导引</h2>
+      <label>导入正式导引目录 <input id="reader-guide-catalog" type="file" accept=".json,application/json"></label>
+      <label>主题 <select id="reader-guide-filter"></select></label>
+      <label><input id="reader-guide-favorites-only" type="checkbox">只看收藏</label>
+      <label>导引 <select id="reader-guide-choice"></select></label>
+      <button id="reader-guide-open" type="button" disabled>打开导引</button>
+      <button id="reader-guide-favorite" type="button" disabled>收藏导引</button>
+      <output id="reader-guide-status" role="status"></output>
+      <pre id="reader-guide-content" hidden></pre>
+      <button id="reader-guide-slip" type="button" disabled>下载柜台核对凭据</button>
+    </section>
+  </main>
+  <script type="module" src="./reader-guide-page.js"></script>
+</body>
+</html>

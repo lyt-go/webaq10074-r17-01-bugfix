@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点接驳办理台</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-handover.html">返回站点接班</a><a id="shuttle-departure-link" hidden>打开本站发车台</a></nav>
+  <main>
+    <h1>站点接驳办理台</h1>
+    <section>
+      <p id="shuttle-desk-site"></p>
+      <form id="shuttle-lookup">
+        <label>预约号 <input id="shuttle-lookup-code" required maxlength="36"></label>
+        <button>查找本站预约</button>
+      </form>
+      <p id="shuttle-lookup-details"></p>
+      <p id="shuttle-arrival-details"></p>
+      <button id="check-in-shuttle" type="button" disabled>登记现场报到</button>
+      <button id="fulfill-shuttle" type="button" disabled>兑现预约</button>
+      <button id="cancel-shuttle" type="button" disabled>取消预约</button>
+      <output id="shuttle-desk-result" role="status"></output>
+    </section>
+    <section>
+      <h2>凭正式导引登记接驳</h2>
+      <a id="shuttle-guide-desk-link">核对本站正式导引目录</a>
+      <form id="shuttle-guide-intake">
+        <label>读者导引凭据 <input id="shuttle-guide-file" type="file" accept=".json,application/json" required></label>
+        <button>核对并登记本站预约</button>
+      </form>
+      <output id="shuttle-guide-desk-result" role="status"></output>
+      <form id="shuttle-cabinet-paper-intake">
+        <label>柜内纸面领用回条 <input id="shuttle-cabinet-paper-file" type="file" accept=".json,application/json" required></label>
+        <button>凭纸面回条登记本站预约</button>
+      </form>
+      <output id="shuttle-cabinet-paper-result" role="status"></output>
+    </section>
+    <section>
+      <h2>移交已办结预约</h2>
+      <a id="shuttle-archive-link">打开本站接驳档案席</a>
+      <form id="shuttle-archive-export">
+        <label>已报到及兑现的预约号（每行一笔）
+          <textarea id="shuttle-archive-ids" rows="3" required></textarea>
+        </label>
+        <button>下载本站结案批件</button>
+      </form>
+      <output id="shuttle-archive-export-result" role="status"></output>
+      <form id="shuttle-archive-receive">
+        <label>站档回执 <input id="shuttle-archive-file" type="file" accept=".json,application/json" required></label>
+        <button>核对并关联回执</button>
+      </form>
+      <output id="shuttle-archive-receive-result" role="status"></output>
+      <p id="shuttle-archive-history"></p>
+      <form id="shuttle-archive-continuation">
+        <label>归档后接续站点 <input id="shuttle-archive-target" required maxlength="80"></label>
+        <button>凭站档回执下载接续凭据</button>
+      </form>
+      <output id="shuttle-archive-continuation-result" role="status"></output>
+    </section>
+    <section>
+      <h2>核对本站搭乘确认</h2>
+      <form id="ride-lookup">
+        <label>搭乘确认号 <input id="ride-lookup-code" required maxlength="36"></label>
+        <button>查询搭乘</button>
+      </form>
+      <output id="ride-lookup-result" role="status"></output>
+    </section>
+    <section>
+      <h2>兑现后的跨站接续</h2>
+      <form id="shuttle-continuation-issue">
+        <label>接续站点 <input id="shuttle-continuation-target" required maxlength="80"></label>
+        <button id="shuttle-continuation-open" disabled>打开接续说明</button>
+        <button id="shuttle-continuation-download" type="button" disabled>下载接续凭据</button>
+      </form>
+      <output id="shuttle-continuation-issue-result" role="status"></output>
+      <pre id="shuttle-continuation-guide" hidden></pre>
+      <form id="shuttle-continuation-intake">
+        <label>原站接续凭据 <input id="shuttle-continuation-file" type="file" accept=".json,application/json" required></label>
+        <button>登记本站接续</button>
+      </form>
+      <output id="shuttle-continuation-intake-result" role="status"></output>
+    </section>
+    <section>
+      <h2>准备转办</h2>
+      <form id="shuttle-transfer-export">
+        <label>接件站点 <input id="shuttle-transfer-target" required maxlength="80"></label>
+        <button id="shuttle-transfer-download" disabled>下载转办待受理材料</button>
+      </form>
+      <output id="shuttle-transfer-export-result" role="status"></output>
+    </section>
+    <section>
+      <h2>接收其他站点的转办材料</h2>
+      <label>转办材料 <input id="shuttle-transfer-file" type="file" accept=".json,application/json"></label>
+      <p id="shuttle-transfer-details"></p>
+      <button id="shuttle-transfer-receive" type="button" disabled>确认本站接件</button>
+      <button id="shuttle-transfer-confirmation" type="button" disabled>下载接件确认</button>
+      <output id="shuttle-transfer-receive-result" role="status"></output>
+    </section>
+    <section id="shuttle-transfer-completion">
+      <h2>完成接驳转办</h2>
+      <form id="shuttle-transfer-release">
+        <label>接件确认 <input type="file" accept=".json,application/json" required></label>
+        <button>确认转出并下载凭据</button>
+      </form>
+      <form id="shuttle-transfer-activate">
+        <label>原站转出凭据 <input type="file" accept=".json,application/json" required></label>
+        <button>启用本站预约</button>
+      </form>
+      <output id="shuttle-transfer-completion-result" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./site-shuttle-desk.js"></script>
+</body>
+</html>

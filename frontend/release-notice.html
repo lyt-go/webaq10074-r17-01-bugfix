@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读者简报</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./desk.html">现场简报编辑台</a><a href="./release-handover.html">站点接班</a></nav>
+  <main>
+    <h1>读者简报</h1>
+    <section>
+      <label>发布版本 <select id="reader-version"></select></label>
+      <output id="reader-state" role="status"></output>
+      <article id="reader-notice" aria-label="正式简报"></article>
+      <button id="download-handover" disabled>下载站点交件</button>
+      <a href="./reader-guides.html">查阅和收藏正式导引</a>
+    </section>
+    <section id="reader-arrival" hidden>
+      <h2>领取到访凭据</h2>
+      <p id="reader-arrival-window"></p>
+      <article id="reader-arrival-directions" aria-label="到访说明"></article>
+      <button id="reader-arrival-issue" type="button" disabled>确认此次到访</button>
+      <output id="reader-arrival-result" role="status"></output>
+      <button id="reader-arrival-download" type="button" disabled>下载到访凭据</button>
+    </section>
+    <section id="reader-attachment" hidden>
+      <h2>现场说明</h2>
+      <button id="reader-attachment-open" type="button">查看现场说明</button>
+      <output id="reader-attachment-result" role="status"></output>
+      <article aria-labelledby="reader-attachment-title" id="reader-attachment-document" hidden>
+        <h3 id="reader-attachment-title"></h3>
+        <pre id="reader-attachment-text"></pre>
+        <button type="button" id="reader-attachment-download">下载已打开的说明</button>
+      </article>
+    </section>
+    <section aria-labelledby="correction-title">
+      <h2 id="correction-title">公告勘误</h2>
+      <button id="open-correction" type="button" disabled>提出勘误</button>
+      <form id="correction-form" hidden>
+        <p id="correction-target"></p>
+        <label>勘误说明（仅送交编辑台）<input id="correction-comment" maxlength="200" required></label>
+        <button type="submit">提交勘误</button>
+        <button id="cancel-correction" type="button">取消</button>
+      </form>
+      <output id="correction-result" role="status"></output>
+      <form id="correction-lookup">
+        <label>勘误编号 <input id="correction-lookup-id" maxlength="36" required></label>
+        <button>查办理结果</button>
+      </form>
+      <output id="correction-lookup-result" role="status"></output>
+      <article id="correction-published" aria-label="勘误办结时的公开简报" hidden></article>
+      <button id="download-corrected-notice" type="button" hidden>下载已更正公开件</button>
+    </section>
+  </main>
+  <script type="module" src="./release-notice.js"></script>
+</body>
+</html>

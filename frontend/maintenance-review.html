@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>维护复查办理台</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="./release-audit.html">发布包验收</a><a href="./diagnostic-evidence.html">私有诊断复验</a></nav>
+  <main>
+    <h1>维护复查办理台</h1>
+    <section aria-labelledby="review-title">
+      <h2 id="review-title">重新核对定位</h2>
+      <label>内部维护复查单 <input id="maintenance-ticket" type="file" accept="application/json,.json"></label>
+      <output id="maintenance-ticket-result" role="status"></output>
+      <label>原公开目录 <input id="maintenance-public" type="file" webkitdirectory multiple></label>
+      <output id="maintenance-public-result" role="status"></output>
+      <label>原私有调试目录 <input id="maintenance-support" type="file" webkitdirectory multiple></label>
+      <output id="maintenance-support-result" role="status"></output>
+      <button id="maintenance-locate" type="button" disabled>重新定位</button>
+      <button id="maintenance-accept" type="button" disabled>受理维护复查</button>
+      <output id="maintenance-review-result" role="status"></output>
+    </section>
+    <section aria-labelledby="record-title">
+      <h2 id="record-title">已受理复查</h2>
+      <form id="maintenance-lookup">
+        <label>复查单号 <input id="maintenance-id" required></label>
+        <button>查找已受理复查</button>
+      </form>
+      <output id="maintenance-record" role="status"></output>
+    </section>
+    <section aria-labelledby="followup-create-title">
+      <h2 id="followup-create-title">准备交班复查</h2>
+      <form id="maintenance-followup-create">
+        <label>原复查单号 <input id="maintenance-followup-original" required></label>
+        <label>下次生成行 <input id="maintenance-followup-line" type="number" min="1" required></label>
+        <label>下次生成列 <input id="maintenance-followup-column" type="number" min="0" required></label>
+        <label>指定接手席（选填）<input id="maintenance-followup-assignee" maxlength="80"></label>
+        <button id="maintenance-followup-send" type="submit">发出并下载内部交班单</button>
+      </form>
+      <button id="maintenance-followup-transfer" type="submit" form="maintenance-followup-create">转派并下载内部交班单</button>
+      <output id="maintenance-followup-create-result" role="status"></output>
+    </section>
+    <section aria-labelledby="followup-work-title">
+      <h2 id="followup-work-title">接手后继续定位</h2>
+      <p>选择内部交班单，并在上面选入它对应的公开目录和私有调试目录。</p>
+      <label>内部交班单 <input id="maintenance-followup-ticket" type="file" accept="application/json,.json"></label>
+      <output id="maintenance-followup-identity" role="status"></output>
+      <button type="button" id="maintenance-followup-locate" disabled>定位交班位置</button>
+      <div id="maintenance-followup-claim-seat" hidden>
+        <label>本席名称 <input id="maintenance-followup-seat" maxlength="80"></label>
+        <button type="button" id="maintenance-followup-claim" disabled>确认接管并下载确认</button>
+        <output id="maintenance-followup-claim-result" role="status"></output>
+      </div>
+      <button type="button" id="maintenance-followup-finish" disabled>办结定位并下载回执</button>
+      <output id="maintenance-followup-work-result" role="status"></output>
+    </section>
+    <section aria-labelledby="followup-register-title">
+      <h2 id="followup-register-title">登记接手席确认</h2>
+      <label>内部接管确认 <input id="maintenance-followup-claim-file" type="file" accept="application/json,.json"></label>
+      <button type="button" id="maintenance-followup-register" disabled>登记接管确认</button>
+      <output id="maintenance-followup-register-result" role="status"></output>
+    </section>
+    <section aria-labelledby="followup-close-title">
+      <h2 id="followup-close-title">凭交班回执结案</h2>
+      <label>内部办理回执 <input id="maintenance-followup-receipt" type="file" accept="application/json,.json"></label>
+      <button type="button" id="maintenance-followup-close" disabled>确认原席结案</button>
+      <output id="maintenance-followup-close-result" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./maintenance-review.js"></script>
+</body>
+</html>

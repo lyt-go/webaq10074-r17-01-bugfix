@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>批次交接</title>
+  <link rel="stylesheet" href="./release-pages.css">
+</head>
+<body>
+  <nav><a href="/">返回工作台</a><a href="./release-handover.html">站点接班</a><a href="./dispatch-preparation.html">批次交接准备</a><a href="./site-receipt.html">站点签收回执</a></nav>
+  <main>
+    <h1>批次交接</h1>
+    <section>
+      <h2>金丝雀站点放行</h2>
+      <form id="canary-station-form">
+        <label>已签发的预发布简报 <select id="canary-release" required></select></label>
+        <label>试点站点（每行一站） <textarea id="canary-stations" required></textarea></label>
+        <button id="canary-station-save">保存试点范围</button>
+      </form>
+      <p><a href="/canary">查看金丝雀计划</a></p>
+      <output id="canary-station-result" role="status"></output>
+    </section>
+    <section>
+      <h2>发出交接单</h2>
+      <form id="dispatch-create">
+        <label>本次发布 <select id="dispatch-release" required></select></label>
+        <label>接手站点（每行一站） <textarea id="dispatch-sites" required></textarea></label>
+        <button>发出并下载交接单</button>
+        <button id="dispatch-prepare-canary" type="button" disabled>发出单站试点准备单</button>
+        <button id="dispatch-create-successor" type="button" disabled>向已退班站点发出下一班</button>
+      </form>
+      <output id="dispatch-create-status" role="status"></output>
+    </section>
+    <section>
+      <h2>接班站点</h2>
+      <label>交接单 <input id="dispatch-file" type="file" accept=".json,application/json"></label>
+      <label>本站 <select id="dispatch-station" disabled></select></label>
+      <article id="dispatch-preview" aria-label="本次交接正文"></article>
+      <div id="dispatch-canary-intake" hidden>
+        <label>试点办理结果 <input id="dispatch-canary-decision" type="file" accept=".json,application/json"></label>
+        <button id="dispatch-canary-accept" type="button" disabled>确认领取试点交件</button>
+        <button id="dispatch-canary-activate" type="button" disabled>启用本次试点指引</button>
+      </div>
+      <button id="dispatch-extract" disabled>下载本站交件</button>
+      <button id="dispatch-report" disabled>下载本站启用确认</button>
+      <output id="dispatch-station-status" role="status"></output>
+    </section>
+    <section>
+      <h2>收回并结案</h2>
+      <label>已发交接单 <select id="dispatch-summary" disabled></select></label>
+      <label>本站启用确认 <input id="dispatch-report-file" type="file" accept=".json,application/json"></label>
+      <label>本站核销回执 <input id="retirement-report-file" type="file" accept=".json,application/json"></label>
+      <label>下一班站点 <select id="successor-station" disabled></select></label>
+      <ul id="dispatch-progress" aria-label="站点办理进展"></ul>
+      <div id="dispatch-canary-office" hidden>
+        <p id="dispatch-canary-office-status"></p>
+        <button id="dispatch-canary-allow" type="button">下载正式放行单</button>
+        <button id="dispatch-canary-withdraw" type="button">下载正式撤回单</button>
+      </div>
+      <button id="dispatch-close" disabled>确认结案</button>
+      <button id="dispatch-download" disabled>下载结案清单</button>
+      <output id="dispatch-summary-status" role="status"></output>
+      <form id="dispatch-delegate">
+        <h3>交接本站核销责任</h3>
+        <label>接手批次编号 <input id="dispatch-delegate-target" required maxlength="36"></label>
+        <label>交接站点 <input id="dispatch-delegate-site" required maxlength="80"></label>
+        <button>下载本站核销交接单</button>
+      </form>
+      <output id="dispatch-delegate-result" role="status"></output>
+    </section>
+  </main>
+  <script type="module" src="./release-dispatch.js"></script>
+</body>
+</html>
