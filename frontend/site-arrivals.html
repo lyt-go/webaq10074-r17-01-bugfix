@@ -17,6 +17,10 @@
       <button id="arrival-invite" type="button">登记一位读者到访</button>
       <output id="arrival-invite-result" role="status"></output>
       <label id="arrival-address-wrap" hidden>发给读者的邀请地址 <input id="arrival-address" readonly></label>
+      <p>读者已持原邀请、但原入口在停用后才联系上来时，可在新核准入口按原邀请编号办理。</p>
+      <button id="arrival-resume" type="button">按原邀请取回办理</button>
+      <label id="arrival-resume-address-wrap" hidden>新核准入口地址 <input id="arrival-resume-address" readonly></label>
+      <output id="arrival-resume-result" role="status"></output>
     </section>
     <section>
       <h2>打印本站存根</h2>
@@ -25,6 +29,13 @@
         <button type="submit">生成柜台打印件</button>
       </form>
       <output id="arrival-print-result" role="status"></output>
+    </section>
+    <section>
+      <h2>本站邀请办理记录</h2>
+      <p>这里区分停用前已经合法确认的邀请，以及停用后才从失效入口提出的请求。</p>
+      <button id="arrival-ledger-refresh" type="button">核对本站邀请</button>
+      <output id="arrival-ledger-result" role="status"></output>
+      <ul id="arrival-ledger"></ul>
     </section>
     <section>
       <h2>核销读者凭据</h2>

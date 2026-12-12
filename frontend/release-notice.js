@@ -3,7 +3,6 @@ import { readableNotices } from './notices.js';
 import { createDelivery, downloadDelivery } from './handover-store.js';
 import { CORRECTION_PREFIX, correctionPublication, readCorrection, submitCorrection } from './notice-corrections.js';
 import { ATTACHMENT_STORAGE, attachmentFor, openAttachment } from './reader-attachment.js';
-import { createReaderArrival } from './reader-arrival.js';
 
 const version = document.querySelector('#reader-version');
 const requestedVersion = new URLSearchParams(location.search).get('version') ?? '';
@@ -26,8 +25,8 @@ const attachmentResult = document.querySelector('#reader-attachment-result');
 const attachmentDocument = document.querySelector('#reader-attachment-document');
 const attachmentTitle = document.querySelector('#reader-attachment-title');
 const attachmentText = document.querySelector('#reader-attachment-text');
-const arrival = createReaderArrival();
 
+let arrival;
 let displayedNotice;
 let correctionSource;
 let displayedAttachmentKey = '';
@@ -97,7 +96,7 @@ function refreshAttachment(notice) {
 function showNotice() {
   const notice = readableNotices().find(entry => entry.version === version.value);
   displayedNotice = notice;
-  arrival.refresh(notice);
+  arrival?.refresh(notice);
   refreshAttachment(notice);
   download.disabled = !notice;
   openCorrection.disabled = !notice;
@@ -208,10 +207,29 @@ window.addEventListener('storage', event => {
   }
   refresh();
   showCorrectionResult();
+  void arrival?.recheck();
 });
+window.addEventListener('focus', () => void arrival?.recheck());
 version.addEventListener('change', showNotice);
 download.addEventListener('click', () => {
   const current = readableNotices().find(entry => entry.version === version.value);
   if (current) downloadDelivery(createDelivery(current, noticeArticle.innerHTML));
 });
+/**
+ * The arrival panel and its logic live in a separate chunk. Only a reader who
+ * opened a page with an arrival invitation downloads that code; an ordinary
+ * bulletin view transfers none of it.
+ */
+async function loadArrival() {
+  if (!location.hash.slice(1).includes('id=')) return;
+  try {
+    const { createReaderArrival } = await import('./reader-arrival.js');
+    arrival = createReaderArrival();
+    arrival.refresh(displayedNotice);
+  } catch {
+    // A plain reader page must keep working even if the arrival chunk fails.
+  }
+}
+
 refresh();
+void loadArrival();

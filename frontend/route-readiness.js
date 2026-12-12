@@ -7,6 +7,9 @@ import {
   acceptedRouteRequests, acceptRouteRequest, fulfillRouteRequest, localRouteRequest, matchesReaderDestination, matchesRequestedRoute,
   publicAlias, readRouteRequest, scopedReaderPath,
 } from './route-commitment.js';
+import {
+  entryAvailability, restoreReaderEntry, retireReaderEntry, syncServerRetirements,
+} from './reader-entry-store.js';
 
 const READER_PATH = '/release-notice.html';
 const ROUTE_TYPE = 'public-reader-route';
@@ -33,6 +36,9 @@ const requestFile = document.querySelector('#route-request-file');
 const requestReceiver = document.querySelector('#route-request-receiver');
 const requestIntake = document.querySelector('#route-request-intake');
 const requestIntakeResult = document.querySelector('#route-request-intake-result');
+const retire = document.querySelector('#route-retire');
+const restore = document.querySelector('#route-restore');
+const retireResult = document.querySelector('#route-retire-result');
 
 let checked;
 let imported;
@@ -103,12 +109,20 @@ function refreshDeploymentPaths() {
   refreshGroupAction();
 }
 
+function refreshRetirement() {
+  const path = alias.value;
+  const available = path && entryAvailability(path);
+  retire.disabled = !path || !available.active;
+  restore.disabled = !path || available.active;
+}
+
 function refreshSelections() {
   setOptions(alias, [...new Set(aliasRows().map(row => row['公开路径']))]);
   setOptions(release, readableNotices().map(notice => notice.version));
   run.disabled = !alias.value || !release.value;
   requestAccept.disabled = run.disabled;
   deployment.disabled = run.disabled;
+  refreshRetirement();
   refreshDeploymentPaths();
   if (run.disabled) result.textContent = '需要已确认的本站读者别名和一份正式简报。';
   if (checked && !isCurrent(checked)) {
@@ -218,6 +232,34 @@ async function runCheck(record) {
     if (error.name !== 'AbortError') result.textContent = error.message;
   }
 }
+
+retire.addEventListener('click', async () => {
+  const path = alias.value;
+  if (!path || retire.disabled) return;
+  retire.disabled = true;
+  try {
+    const record = await retireReaderEntry(path, '协调席停用');
+    retireResult.textContent = `${record.path} 已于 ${record.deactivatedAt} 停用；新窗口将返回 410。`;
+  } catch (error) {
+    retireResult.textContent = error.message;
+  }
+  refreshRetirement();
+});
+
+restore.addEventListener('click', async () => {
+  const path = alias.value;
+  if (!path || restore.disabled) return;
+  restore.disabled = true;
+  try {
+    await restoreReaderEntry(path);
+    retireResult.textContent = `${path} 已恢复。`;
+  } catch (error) {
+    retireResult.textContent = error.message;
+  }
+  refreshRetirement();
+});
+
+alias.addEventListener('change', refreshRetirement);
 
 document.querySelector('#route-check').addEventListener('submit', event => {
   event.preventDefault();
@@ -420,5 +462,6 @@ window.addEventListener('storage', () => {
   refreshSelections();
   refreshAcceptedRequests();
 });
+void syncServerRetirements({ force: true }).then(refreshSelections);
 refreshSelections();
 refreshAcceptedRequests();
